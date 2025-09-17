@@ -36,12 +36,73 @@ rows = [
 ]
 
 [[views]]
-name = "view_6320d8n"
+name = "sparmal"
+title = "Sparmål"
+presenter_notes = ""
+
+[[views.components]]
+type = "Header"
+text = "Sparmål: Huset"
+level = 3
+
+[[views.components]]
+type = "Table"
+headers = ["Risk", "Komplexitetsnivå"]
+rows = [
+  [ "6", "4" ]
+]
+
+[[views.components]]
+type = "Select"
+name = "stilval"
+label = "Välj fortsättning:"
+options = [
+  "Fortsätt utan stilpreferenser",
+  "Teknik stilpreferens"
+]
+
+[views.routing]
+input_name = "stilval"
+default_route = "some_default_view"      # (replace with your fallback view name)
+[views.routing.routes]
+"Fortsätt utan stilpreferenser" = "view_without_pref"    # (replace with real destination view names)
+"Teknik stilpreferens" = "view_tech_pref"
+
+
+[[views]]
+name = "view_without_pref"
 title = "Anpassa ESG-preferenser"
 presenter_notes = ""
 [[views.components]]
 type = "Text"
 text = "Du måste anpassa dina ESG-preferenser"
+[[views.components]]
+type = "Header"
+text = "Påverka miljön och sociala frågor i positiv riktning"
+level = 3
+
+[[views.components]]
+type = "Table"
+headers = ["Preferens", "Val"]
+rows = [
+  [ { type = "Text", text = "Din preferens" }, { type = "Text", text = "En så stor del som möjligt" } ],
+  [ { type = "Text", text = "Ny preferens" }, { type = "Text", text = "En lite mindre del" } ]
+]
+
+[[views.components]]
+type = "Header"
+text = "Andel miljömässigt hållbara verksamheter enligt EU:s miljömål"
+level = 3
+
+[[views.components]]
+type = "Table"
+headers = ["Preferens", "Val"]
+rows = [
+  [ { type = "Text", text = "Din preferens" }, { type = "Text", text = "En så stor del som möjligt" } ],
+   [ { type = "Text", text = "Ny preferens" }, { type = "Text", text = "En lite mindre del" } ]
+]
+
+
 [[views.components]]
 type = "Options"
 name = "options_msooq03"
@@ -68,53 +129,54 @@ rows = [
   [ { type = "Text", text = "Swedbank Robur tillväxtmarknad" }, { type = "Text", text = "3500" } ]
 ]
 
+[[views]]
+name = "view_accept"
+title = "Råd"
+presenter_notes = ""
+[[views.components]]
+type = "Header"
+text = "Grattis till ditt fina råd"
+level = 3
+
+[[views]]
+name = "view_tech_pref"
+title = "Anpassa ESG-preferenser"
+presenter_notes = ""
 [[views.components]]
 type = "Text"
-text = "Accepterar du vårt fondförslag?"
+text = "Du måste anpassa dina ESG-preferenser"
+[[views.components]]
+type = "Header"
+text = "Påverka miljön och sociala frågor i positiv riktning"
+level = 3
+
+[[views.components]]
+type = "Table"
+headers = ["Preferens", "Val"]
+rows = [
+  [ { type = "Text", text = "Din preferens" }, { type = "Text", text = "En så stor del som möjligt" } ],
+  [ { type = "Text", text = "Ny preferens" }, { type = "Text", text = "ingen del alls" } ]
+]
+
+[[views.components]]
+type = "Header"
+text = "Andel miljömässigt hållbara verksamheter enligt EU:s miljömål"
+level = 3
+
+[[views.components]]
+type = "Table"
+headers = ["Preferens", "Val"]
+rows = [
+  [ { type = "Text", text = "Din preferens" }, { type = "Text", text = "En så stor del som möjligt" } ],
+   [ { type = "Text", text = "Ny preferens" }, { type = "Text", text = "ingen del alls" } ]
+]
+
 
 [[views.components]]
 type = "Options"
 name = "options_msooq03"
 label = "Choose an option:"
-options = ["Ja", "Nej, jag vill ange satelliter"]
-
-[views.routing]
-input_name = "options_msooq03"
-default_route = "view_accept"   # fallback (recommended)
-[views.routing.routes]
-"Ja" = "view_accept"
-"Nej, jag vill ange satelliter" = "Satelliter"
-
-[[views]]
-name = "Satelliter"
-title = "Satelliter"
-presenter_notes = ""
-[[views.components]]
-type = "Header"
-text = "Preferenser"
-level = 3
-
-[[views.components]]
-type = "Text"
-text = "Genom att ange stilpreferenser så kan vi inte längre säkerställa att vi möter dina ESG-preferenser, utan du bekräftar att du prioriterar nedan preferenser framför ESG. "
-
-[[views.components]]
-type = "Text"
-text = "Välj preferenser"
-
-[[views.components]]
-type = "Checkbox"
-name = "checkbox_8op5g60"
-label = "Småbolag"
-value = "Smålag"
-checked = false
-
-[[views.components]]
-type = "Checkbox"
-name = "checkbox_kejfltm"
-label = "Teknik"
-value = "Teknik"
-checked = false
+options = ["Ja", "Nej"]
 
 
 
@@ -139,11 +201,3 @@ rows = [
   [ { type = "Text", text = "Swedbank Robur Ny teknik" }, { type = "Text", text = "150000" } ]
 ]
 
-[[views]]
-name = "view_accept"
-title = "Råd"
-presenter_notes = ""
-[[views.components]]
-type = "Header"
-text = "Grattis till ditt fina råd"
-level = 3
