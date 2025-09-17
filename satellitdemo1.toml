@@ -1,0 +1,149 @@
+flow_name = "Satellitdemo"
+
+[[views]]
+name = "view_545u1vi"
+title = "ESG"
+presenter_notes = """
+Kund kommer in i flödet och har ESG-preferenser
+"""
+[[views.components]]
+type = "Header"
+text = "ESG-preferenser"
+level = 3
+
+[[views.components]]
+type = "Header"
+text = "Påverka miljön och sociala frågor i positiv riktning"
+level = 3
+
+[[views.components]]
+type = "Table"
+headers = ["Preferens", "Val"]
+rows = [
+  [ { type = "Text", text = "Din preferens" }, { type = "Text", text = "En så stor del som möjligt" } ]
+]
+
+[[views.components]]
+type = "Header"
+text = "Andel miljömässigt hållbara verksamheter enligt EU:s miljömål"
+level = 3
+
+[[views.components]]
+type = "Table"
+headers = ["Preferens", "Val"]
+rows = [
+  [ { type = "Text", text = "Din preferens" }, { type = "Text", text = "En så stor del som möjligt" } ]
+]
+
+[[views]]
+name = "view_6320d8n"
+title = "Anpassa ESG-preferenser"
+presenter_notes = ""
+[[views.components]]
+type = "Text"
+text = "Du måste anpassa dina ESG-preferenser"
+[[views.components]]
+type = "Options"
+name = "options_msooq03"
+label = "Choose an option:"
+options = ["Ja", "Nej"]
+
+[[views]]
+name = "view_t31tibg"
+title = "Portföljvy"
+presenter_notes = ""
+[[views.components]]
+type = "Header"
+text = "Din fondportfölj"
+level = 3
+
+[[views.components]]
+type = "Table"
+headers = ["Fond", "Andel"]
+rows = [
+  [ { type = "Text", text = "Swedbank Robur Sverige" }, { type = "Text", text = "10000" } ],
+  [ { type = "Text", text = "Swedbank Robur USA" }, { type = "Text", text = "28000" } ],
+  [ { type = "Text", text = "Swedbank Robur Europa" }, { type = "Text", text = "6500" } ],
+  [ { type = "Text", text = "Swedbank Robur Japan" }, { type = "Text", text = "2000" } ],
+  [ { type = "Text", text = "Swedbank Robur tillväxtmarknad" }, { type = "Text", text = "3500" } ]
+]
+
+[[views.components]]
+type = "Text"
+text = "Accepterar du vårt fondförslag?"
+
+[[views.components]]
+type = "Options"
+name = "options_msooq03"
+label = "Choose an option:"
+options = ["Ja", "Nej, jag vill ange satelliter"]
+
+[views.routing]
+input_name = "options_msooq03"
+default_route = "view_accept"   # fallback (recommended)
+[views.routing.routes]
+"Ja" = "view_accept"
+"Nej, jag vill ange satelliter" = "Satelliter"
+
+[[views]]
+name = "Satelliter"
+title = "Satelliter"
+presenter_notes = ""
+[[views.components]]
+type = "Header"
+text = "Preferenser"
+level = 3
+
+[[views.components]]
+type = "Text"
+text = "Genom att ange stilpreferenser så kan vi inte längre säkerställa att vi möter dina ESG-preferenser, utan du bekräftar att du prioriterar nedan preferenser framför ESG. "
+
+[[views.components]]
+type = "Text"
+text = "Välj preferenser"
+
+[[views.components]]
+type = "Checkbox"
+name = "checkbox_8op5g60"
+label = "Småbolag"
+value = "Smålag"
+checked = false
+
+[[views.components]]
+type = "Checkbox"
+name = "checkbox_kejfltm"
+label = "Teknik"
+value = "Teknik"
+checked = false
+
+
+
+[[views]]
+name = "view_3weueur"
+title = "Portföljvy"
+presenter_notes = ""
+[[views.components]]
+type = "Header"
+text = "Din fondportfölj"
+level = 3
+
+[[views.components]]
+type = "Table"
+headers = ["Fond", "Andel"]
+rows = [
+  [ { type = "Text", text = "Swedbank Robur Sverige" }, { type = "Text", text = "7000" } ],
+  [ { type = "Text", text = "Swedbank Robur USA" }, { type = "Text", text = "19600" } ],
+  [ { type = "Text", text = "Swedbank Robur Europa" }, { type = "Text", text = "4550" } ],
+  [ { type = "Text", text = "Swedbank Robur Japan" }, { type = "Text", text = "1400" } ],
+  [ { type = "Text", text = "Swedbank Robur tillväxtmarknad" }, { type = "Text", text = "2450" } ],
+  [ { type = "Text", text = "Swedbank Robur Ny teknik" }, { type = "Text", text = "150000" } ]
+]
+
+[[views]]
+name = "view_accept"
+title = "Råd"
+presenter_notes = ""
+[[views.components]]
+type = "Header"
+text = "Grattis till ditt fina råd"
+level = 3
